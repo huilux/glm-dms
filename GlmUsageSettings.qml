@@ -43,15 +43,11 @@ PluginSettings {
         defaultValue: "Level + 5h%"
     }
 
-    SelectionSetting {
+    StringSetting {
         settingKey: "refreshSeconds"
         label: "Refresh Interval"
-        description: "How often to fetch usage data"
-        options: [
-            { label: "1 min", value: "60" },
-            { label: "5 min", value: "300" },
-            { label: "15 min", value: "900" }
-        ]
+        description: "How often to fetch usage data (in seconds, min 60)"
+        placeholder: "300"
         defaultValue: "300"
     }
 
@@ -61,9 +57,9 @@ PluginSettings {
         description: "Date range for usage trend chart"
         options: [
             { label: "1 day", value: "1" },
-            { label: "30 days", value: "30" },
             { label: "7 days", value: "7" },
-            { label: "14 days", value: "14" }
+            { label: "14 days", value: "14" },
+            { label: "30 days", value: "30" }
         ]
         defaultValue: "7"
     }

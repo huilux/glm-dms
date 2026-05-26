@@ -472,6 +472,23 @@ PluginComponent {
                                     color: Theme.surfaceVariantText
                                 }
                             }
+
+                            // Total tokens
+                            Column {
+                                Layout.fillWidth: true
+                                spacing: 2
+                                StyledText {
+                                    text: root.totalTokens > 0 ? root._fmtTokens(root.totalTokens) : "—"
+                                    font.pixelSize: Theme.fontSizeMedium
+                                    font.weight: Font.Bold
+                                    color: Theme.surfaceText
+                                }
+                                StyledText {
+                                    text: "Total Tokens"
+                                    font.pixelSize: Theme.fontSizeSmall - 2
+                                    color: Theme.surfaceVariantText
+                                }
+                            }
                         }
                     }
 
