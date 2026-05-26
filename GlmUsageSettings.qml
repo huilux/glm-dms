@@ -29,6 +29,7 @@ PluginSettings {
         description: "智谱开放平台 API Key（bigmodel.cn）"
         placeholder: "xxxxxxxx.xxxxxxxx"
         defaultValue: ""
+        echoMode: TextInput.Password
     }
 
     SelectionSetting {
