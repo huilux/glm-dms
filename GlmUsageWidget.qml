@@ -486,6 +486,20 @@ PluginComponent {
                                         color: Theme.surfaceVariantText
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
+                                    StyledText {
+                                        visible: root.timeLimit.nextResetTime !== undefined
+                                        text: "·"
+                                        font.pixelSize: Theme.fontSizeSmall - 2
+                                        color: Theme.surfaceVariantText
+                                        anchors.verticalCenter: parent.verticalCenter
+                                    }
+                                    StyledText {
+                                        visible: root.timeLimit.nextResetTime !== undefined
+                                        text: root._fmtResetTime(root.timeLimit.nextResetTime)
+                                        font.pixelSize: Theme.fontSizeSmall - 2
+                                        color: Theme.surfaceVariantText
+                                        anchors.verticalCenter: parent.verticalCenter
+                                    }
                                 }
 
                                 Rectangle {
