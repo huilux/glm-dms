@@ -67,6 +67,28 @@ PluginComponent {
         return m + "m"
     }
 
+    function _fmtResetTime(ms) {
+        if (!ms) return ""
+        var d = new Date(ms)
+        var now = new Date()
+        var hh = ("0" + d.getHours()).slice(-2)
+        var mm = ("0" + d.getMinutes()).slice(-2)
+        var timeStr = hh + ":" + mm
+        if (d.getFullYear() === now.getFullYear() &&
+            d.getMonth() === now.getMonth() &&
+            d.getDate() === now.getDate()) {
+            return timeStr
+        }
+        var tomorrow = new Date(now)
+        tomorrow.setDate(tomorrow.getDate() + 1)
+        if (d.getFullYear() === tomorrow.getFullYear() &&
+            d.getMonth() === tomorrow.getMonth() &&
+            d.getDate() === tomorrow.getDate()) {
+            return "明天 " + timeStr
+        }
+        return (d.getMonth() + 1) + "/" + d.getDate() + " " + timeStr
+    }
+
     // ── Daily aggregation ─────────────────────────────────────
     property var dailyData: []
 
@@ -402,6 +424,20 @@ PluginComponent {
                                     StyledText {
                                         visible: root.tokensLimit.nextResetTime !== undefined
                                         text: root._fmtReset(root.tokensLimit.nextResetTime)
+                                        font.pixelSize: Theme.fontSizeSmall - 2
+                                        color: Theme.surfaceVariantText
+                                        anchors.verticalCenter: parent.verticalCenter
+                                    }
+                                    StyledText {
+                                        visible: root.tokensLimit.nextResetTime !== undefined
+                                        text: "·"
+                                        font.pixelSize: Theme.fontSizeSmall - 2
+                                        color: Theme.surfaceVariantText
+                                        anchors.verticalCenter: parent.verticalCenter
+                                    }
+                                    StyledText {
+                                        visible: root.tokensLimit.nextResetTime !== undefined
+                                        text: root._fmtResetTime(root.tokensLimit.nextResetTime)
                                         font.pixelSize: Theme.fontSizeSmall - 2
                                         color: Theme.surfaceVariantText
                                         anchors.verticalCenter: parent.verticalCenter
