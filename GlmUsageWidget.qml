@@ -113,7 +113,7 @@ PluginComponent {
             String(now.getMonth() + 1).padStart(2, "0") + "-" +
             String(now.getDate()).padStart(2, "0") + " 23:59:59"
 
-        const start = new Date(now.getTime() - historyDays * 86400000)
+        const start = new Date(now.getTime() - (historyDays - 1) * 86400000)
         const startStr = start.getFullYear() + "-" +
             String(start.getMonth() + 1).padStart(2, "0") + "-" +
             String(start.getDate()).padStart(2, "0") + " 00:00:00"
@@ -374,7 +374,7 @@ PluginComponent {
                                 Layout.fillWidth: true
                                 spacing: 2
                                 StyledText {
-                                    text: root.totalCallCount > 0 ? root._fmtTokens(root.totalCallCount) : "—"
+                                    text: root.totalCallCount > 0 ? root.totalCallCount.toLocaleString() : "—"
                                     font.pixelSize: Theme.fontSizeMedium
                                     font.weight: Font.Bold
                                     color: Theme.surfaceText
