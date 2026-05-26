@@ -28,13 +28,20 @@ PluginSettings {
         spacing: Theme.spacingS
 
         property string apiKeyValue: ""
+        property bool isInitialized: false
 
-        Component.onCompleted: {
-            apiKeyValue = root.loadValue("apiKey", "")
-            keyField.text = apiKeyValue
+        function loadValue() {
+            const val = root.loadValue("apiKey", "")
+            if (keyField.activeFocus && isInitialized) return
+            apiKeyValue = val
+            keyField.text = val
+            isInitialized = true
         }
 
+        Component.onCompleted: Qt.callLater(loadValue)
+
         function commitKey() {
+            if (!isInitialized) return
             if (keyField.text === apiKeyValue) return
             apiKeyValue = keyField.text
             root.saveValue("apiKey", apiKeyValue)
