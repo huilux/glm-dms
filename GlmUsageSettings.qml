@@ -23,13 +23,49 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    StringSetting {
-        settingKey: "apiKey"
-        label: "API Key"
-        description: "智谱开放平台 API Key（bigmodel.cn）"
-        placeholder: "xxxxxxxx.xxxxxxxx"
-        defaultValue: ""
-        echoMode: TextInput.Password
+    Column {
+        width: parent.width
+        spacing: Theme.spacingS
+
+        property string apiKeyValue: ""
+
+        Component.onCompleted: {
+            apiKeyValue = root.loadValue("apiKey", "")
+            keyField.text = apiKeyValue
+        }
+
+        function commitKey() {
+            if (keyField.text === apiKeyValue) return
+            apiKeyValue = keyField.text
+            root.saveValue("apiKey", apiKeyValue)
+        }
+
+        StyledText {
+            text: "API Key"
+            font.pixelSize: Theme.fontSizeMedium
+            font.weight: Font.Medium
+            color: Theme.surfaceText
+        }
+
+        StyledText {
+            text: "智谱开放平台 API Key（bigmodel.cn）"
+            font.pixelSize: Theme.fontSizeSmall
+            color: Theme.surfaceVariantText
+            width: parent.width
+            wrapMode: Text.WordWrap
+        }
+
+        DankTextField {
+            id: keyField
+            width: parent.width
+            placeholderText: "xxxxxxxx.xxxxxxxx"
+            echoMode: TextInput.Password
+            showPasswordToggle: true
+            onEditingFinished: parent.commitKey()
+            onActiveFocusChanged: {
+                if (!activeFocus) parent.commitKey()
+            }
+        }
     }
 
     SelectionSetting {
