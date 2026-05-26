@@ -1,0 +1,15 @@
+{
+  "id": "glmUsage",
+  "name": "GLM Usage",
+  "description": "GLM Coding Plan quota, model usage, and MCP tool statistics",
+  "version": "1.0.0",
+  "author": "ming",
+  "type": "widget",
+  "capabilities": ["dankbar-widget"],
+  "component": "./GlmUsageWidget.qml",
+  "settings": "./GlmUsageSettings.qml",
+  "icon": "analytics",
+  "requires_dms": ">=0.1.0",
+  "requires": ["curl"],
+  "permissions": ["settings_read", "settings_write", "network", "process"]
+}

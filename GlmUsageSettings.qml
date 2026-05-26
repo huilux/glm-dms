@@ -1,0 +1,93 @@
+import QtQuick
+import qs.Common
+import qs.Widgets
+import qs.Modules.Plugins
+
+PluginSettings {
+    id: root
+    pluginId: "glmUsage"
+
+    StyledText {
+        width: parent.width
+        text: "GLM Usage"
+        font.pixelSize: Theme.fontSizeLarge
+        font.weight: Font.Bold
+        color: Theme.surfaceText
+    }
+
+    StyledText {
+        width: parent.width
+        text: "Displays GLM Coding Plan quota and usage statistics on your DankBar."
+        font.pixelSize: Theme.fontSizeSmall
+        color: Theme.surfaceVariantText
+        wrapMode: Text.WordWrap
+    }
+
+    StringSetting {
+        settingKey: "apiKey"
+        label: "API Key"
+        description: "智谱开放平台 API Key（bigmodel.cn）"
+        placeholder: "xxxxxxxx.xxxxxxxx"
+        defaultValue: ""
+    }
+
+    SelectionSetting {
+        settingKey: "pillDisplay"
+        label: "Bar Pill Display"
+        description: "What to show on the DankBar"
+        options: [
+            { label: "Level + 5h%", value: "Level + 5h%" },
+            { label: "5h% only", value: "5h% only" },
+            { label: "Level only", value: "Level only" }
+        ]
+        defaultValue: "Level + 5h%"
+    }
+
+    SelectionSetting {
+        settingKey: "refreshSeconds"
+        label: "Refresh Interval"
+        description: "How often to fetch usage data"
+        options: [
+            { label: "1 min", value: "60" },
+            { label: "5 min", value: "300" },
+            { label: "15 min", value: "900" }
+        ]
+        defaultValue: "300"
+    }
+
+    SelectionSetting {
+        settingKey: "historyDays"
+        label: "History Range"
+        description: "Date range for usage trend chart"
+        options: [
+            { label: "3 days", value: "3" },
+            { label: "7 days", value: "7" },
+            { label: "14 days", value: "14" }
+        ]
+        defaultValue: "7"
+    }
+
+    StyledText {
+        width: parent.width
+        text: "Prerequisites"
+        font.pixelSize: Theme.fontSizeMedium
+        font.weight: Font.Bold
+        color: Theme.surfaceText
+    }
+
+    StyledRect {
+        width: parent.width
+        height: prereqText.implicitHeight + Theme.spacingM * 2
+        radius: Theme.cornerRadius
+        color: Theme.surfaceContainer
+
+        StyledText {
+            id: prereqText
+            anchors { left: parent.left; right: parent.right; margins: Theme.spacingM; verticalCenter: parent.verticalCenter }
+            text: "Only curl is required. Set your API Key above to get started."
+            font.pixelSize: Theme.fontSizeSmall
+            color: Theme.surfaceVariantText
+            wrapMode: Text.WordWrap
+        }
+    }
+}
