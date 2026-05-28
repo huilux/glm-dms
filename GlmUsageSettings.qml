@@ -81,8 +81,10 @@ PluginSettings {
         description: "What to show on the DankBar"
         options: [
             { label: "Level + 5h%", value: "Level + 5h%" },
+            { label: "5h% + Tokens", value: "5h% + Tokens" },
             { label: "5h% only", value: "5h% only" },
-            { label: "Level only", value: "Level only" }
+            { label: "Level only", value: "Level only" },
+            { label: "Tokens", value: "Tokens" }
         ]
         defaultValue: "Level + 5h%"
     }

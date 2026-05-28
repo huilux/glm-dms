@@ -246,6 +246,22 @@ PluginComponent {
                 color: root._quotaColor(root.tokensLimit.percentage || 0)
             }
 
+            // 5h% + Tokens
+            StyledText {
+                visible: root.apiKey !== "" && !root.fetchRunning && root.pillDisplay === "5h% + Tokens" && root.tokensLimit.percentage !== undefined
+                text: root.tokensLimit.percentage + "%"
+                font.pixelSize: Theme.fontSizeSmall
+                color: root._quotaColor(root.tokensLimit.percentage || 0)
+            }
+
+            StyledText {
+                visible: root.apiKey !== "" && !root.fetchRunning && root.pillDisplay === "5h% + Tokens" && root.totalTokens > 0
+                text: root._fmtTokens(root.totalTokens)
+                font.pixelSize: Theme.fontSizeSmall
+                font.weight: Font.Medium
+                color: Theme.primary
+            }
+
             // 5h% only
             StyledText {
                 visible: root.apiKey !== "" && !root.fetchRunning && root.pillDisplay === "5h% only" && root.tokensLimit.percentage !== undefined
@@ -258,6 +274,15 @@ PluginComponent {
             StyledText {
                 visible: root.apiKey !== "" && !root.fetchRunning && root.pillDisplay === "Level only" && root.level !== ""
                 text: root.level
+                font.pixelSize: Theme.fontSizeSmall
+                font.weight: Font.Medium
+                color: Theme.primary
+            }
+
+            // Tokens
+            StyledText {
+                visible: root.apiKey !== "" && !root.fetchRunning && root.pillDisplay === "Tokens"
+                text: root.totalTokens > 0 ? root._fmtTokens(root.totalTokens) : "—"
                 font.pixelSize: Theme.fontSizeSmall
                 font.weight: Font.Medium
                 color: Theme.primary
@@ -287,10 +312,27 @@ PluginComponent {
             }
 
             StyledText {
-                visible: root.apiKey !== "" && root.pillDisplay !== "Level only" && root.tokensLimit.percentage !== undefined
+                visible: root.apiKey !== "" && root.pillDisplay !== "Level only" && root.pillDisplay !== "Tokens" && root.tokensLimit.percentage !== undefined
                 text: root.tokensLimit.percentage + "%"
                 font.pixelSize: Theme.fontSizeSmall - 1
                 color: root._quotaColor(root.tokensLimit.percentage || 0)
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
+
+            StyledText {
+                visible: root.apiKey !== "" && root.pillDisplay === "5h% + Tokens" && root.totalTokens > 0
+                text: root._fmtTokens(root.totalTokens)
+                font.pixelSize: Theme.fontSizeSmall - 1
+                color: Theme.primary
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
+
+            StyledText {
+                visible: root.apiKey !== "" && root.pillDisplay === "Tokens" && root.totalTokens > 0
+                text: root._fmtTokens(root.totalTokens)
+                font.pixelSize: Theme.fontSizeSmall
+                font.weight: Font.Medium
+                color: Theme.primary
                 anchors.horizontalCenter: parent.horizontalCenter
             }
 
