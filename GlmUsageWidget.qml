@@ -419,6 +419,7 @@ PluginComponent {
                             // Level badge
                             Column {
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 0
                                 spacing: 2
                                 StyledText {
                                     text: root.level || "—"
@@ -436,6 +437,7 @@ PluginComponent {
                             // Total calls
                             Column {
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 0
                                 spacing: 2
                                 StyledText {
                                     text: root.totalCallCount > 0 ? root.totalCallCount.toLocaleString() : "—"
@@ -453,6 +455,7 @@ PluginComponent {
                             // 5h Token quota
                             Column {
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 0
                                 spacing: 2
 
                                 Row {
@@ -488,7 +491,7 @@ PluginComponent {
 
                                 // Progress bar
                                 Rectangle {
-                                    width: parent.parent.width
+                                    width: parent.width
                                     height: 4
                                     radius: 2
                                     color: Theme.surfaceContainer
@@ -511,6 +514,7 @@ PluginComponent {
                             // MCP Monthly
                             Column {
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 0
                                 spacing: 2
 
                                 Row {
@@ -545,7 +549,7 @@ PluginComponent {
                                 }
 
                                 Rectangle {
-                                    width: parent.parent.width
+                                    width: parent.width
                                     height: 4
                                     radius: 2
                                     color: Theme.surfaceContainer
@@ -568,6 +572,7 @@ PluginComponent {
                             // Total tokens
                             Column {
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 0
                                 spacing: 2
                                 StyledText {
                                     text: root.totalTokens > 0 ? root._fmtTokens(root.totalTokens) : "—"
